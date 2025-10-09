@@ -207,8 +207,10 @@ class HashMap {
 
     constructor(loadFactor, capacity) {
         this.loadFactor = loadFactor;
+        this.originalCapacity = capacity;
         this.capacity = capacity;
         this.buckets = [];
+        this.buckets.length = this.capacity;
         this.numItems = 0;
         this.capacityLimit = Math.floor(this.capacity * this.loadFactor);
     }
@@ -233,11 +235,30 @@ class HashMap {
 
         }
 
-        // if (this.numItems >= this.capacityLimit) {
-            // Rehash now
-        // }
+        this.rehash();
 
         return hashCode;
+    }
+
+    rehash() {
+            if (this.numItems > this.capacityLimit) {
+            
+            let rehashArray = this.entries();
+            let newCapacity = this.capacity * 2;
+            this.capacityLimit = Math.floor(newCapacity * this.loadFactor);
+            
+            this.buckets = [];
+            this.numItems = 0;
+            this.buckets.length = newCapacity;
+
+            console.log(this.capacityLimit);
+
+
+            rehashArray.map((item) => {
+                this.hash(item[0], item[1]);
+            })
+
+        }
     }
 
     set(key, value) {
@@ -262,6 +283,7 @@ class HashMap {
         console.table(this.buckets);
         console.log(`Item count: ${this.numItems}`);
         console.log(`Limit: ${this.capacityLimit}`);
+        console.log(`Capacity: ${this.buckets.length}`);
     }
 
     get(key) {
@@ -323,6 +345,7 @@ class HashMap {
         this.buckets = [];
         this.numItems = 0;
         this.capacityLimit = Math.floor(this.capacity * this.loadFactor);
+        this.buckets.length = this.capacity;
     }
 
     keys() {
@@ -390,15 +413,25 @@ class HashMap {
 }
 
 const hashMap = new HashMap(.75, 16);
-hashMap.hash("Carlo", "Data");
-hashMap.set("Carlo", "Data EDIT");
-hashMap.hash("olraC", "Data 2");
-hashMap.hash("Smitty", "Good guy");
-hashMap.remove("Smitty");
-hashMap.hash("Smitty", "Edit");
+
+ hashMap.hash('apple', 'red')
+ hashMap.hash('banana', 'yellow')
+ hashMap.hash('carrot', 'orange')
+ hashMap.hash('dog', 'brown')
+ hashMap.hash('elephant', 'gray')
+ hashMap.hash('frog', 'green')
+ hashMap.hash('grape', 'purple')
+ hashMap.hash('hat', 'black')
+ hashMap.hash('ice cream', 'white')
+ hashMap.hash('jacket', 'blue')
+ hashMap.hash('kite', 'pink')
+ hashMap.hash('lion', 'golden')
+
+ hashMap.hash("moon", "silver");
+
+ hashMap.clear();
+
+ hashMap.entries();
+
 hashMap.length();
-
-
-
-
 hashMap.report();
