@@ -164,12 +164,20 @@ class LinkedList {
     }
 
     removeAt(index) {
+        if (this.nodeNum >= 0) {
+        this.nodeNum--;
+
+        if (this.nodeNum === 0) {
+            this.head = null;
+            this.tail = null;
+            return;
+        }
+
         let i = 0;
         let currentNode = this.head;
         if (index === 0) {
             this.head = this.head.nextNode;
             currentNode = null;
-            this.nodeNum--;
             return;
         }
         while (i != index - 1) {
@@ -177,14 +185,12 @@ class LinkedList {
             i++;
         }
 
-        console.log(currentNode);
-        console.log(currentNode.nextNode);
-        console.log(currentNode.nextNode.nextNode);
         currentNode.nextNode = currentNode.nextNode.nextNode;
-        console.log(currentNode.nextNode);
-        nodeNum.nodeNum--;
 
-
+        }
+        else {
+            console.error("List already empty!");
+        }
     }
 
 }
@@ -295,6 +301,23 @@ class HashMap {
 
         return keyFound;
     }
+
+    remove(key) {
+        if (this.has(key) === true) {
+            this.buckets.map((list) => {
+                list.size();
+                if(list.contains(key) === true) {
+                    list.removeAt(list.find(key));
+                    this.numItems--;
+                }
+            })
+        }
+    }
+
+    length() {
+        console.log(`The hash map contains ${this.numItems} items.`);
+        return this.numItems;
+    }
 }
 
 const hashMap = new HashMap(.75, 16);
@@ -302,7 +325,9 @@ hashMap.hash("Carlo", "Data");
 hashMap.set("Carlo", "Data EDIT");
 hashMap.hash("olraC", "Data 2");
 hashMap.hash("Smitty", "Good guy");
-hashMap.has("Smitty");
+hashMap.remove("Smitty");
+hashMap.hash("Smitty", "Edit");
+hashMap.length();
 
 
 
