@@ -23,7 +23,7 @@ class LinkedList {
         }
     }
 
-    prepend(nodeName) {
+    prepend(nodeName, value) {
         this.nodeNum++;
         const newNode = new Node(nodeName, value);
         if (this.head === null) {
@@ -207,7 +207,7 @@ class HashMap {
         this.capacityLimit = Math.floor(this.capacity * this.loadFactor);
     }
 
-    hash(key) {
+    hash(key, value) {
         
         this.numItems++;
         let hashCode = 0;
@@ -219,17 +219,13 @@ class HashMap {
 
         if (this.buckets[hashCode] === undefined){
             const newList = new LinkedList(hashCode);
-            newList.append(key, "???");
+            newList.append(key, value);
             this.buckets[hashCode] = newList;
         }
-        // else {
-        //     const newNode = new Node(key, "???");
-        //     const oldNode = new Node(this.buckets[hashCode]);
-            
-        //     newList.head = newNode;
-        //     newNode.nextNode = oldNode;
-        //     console.log(newList);
-        // }
+        else {
+            this.buckets[hashCode].prepend(key, value);
+
+        }
 
         // if (this.numItems >= this.capacityLimit) {
             // Rehash now
@@ -263,11 +259,11 @@ class HashMap {
 }
 
 const hashMap = new HashMap(.75, 16);
-hashMap.hash("Carlo");
-// hashMap.hash("Carlo");
-hashMap.hash("Smitty");
-// hashMap.hash("olraC");
+hashMap.hash("Carlo", "Data");
+hashMap.set("Carlo", "Data EDIT");
+hashMap.hash("olraC", "Data 2");
+hashMap.hash("Smitty", "Millionaire");
 
-hashMap.set("Carlo", "Data 1");
+
 
 hashMap.report();
