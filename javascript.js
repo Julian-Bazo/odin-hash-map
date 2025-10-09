@@ -1,4 +1,4 @@
-console.log("Hi")
+// console.log("Hi")
 
 class LinkedList {
 
@@ -252,9 +252,30 @@ class HashMap {
     }
 
     report() {
+        console.log("Full Report:")
         console.table(this.buckets);
         console.log(`Item count: ${this.numItems}`);
         console.log(`Limit: ${this.capacityLimit}`);
+    }
+
+    get(key) {
+
+        let keyFound = false;
+        let report = null;
+
+        this.buckets.map((list) => {
+            if (list.contains(key) === true) {
+                keyFound = true;
+                report = list.at(list.find(key)).value;
+                console.log("Key found!");
+                console.log(`Key: ${key} | Value: ${report}`);
+                return report;
+            }
+        })
+
+        if (keyFound != true) {
+            return console.error("No key found on hash map!");
+        }
     }
 }
 
@@ -262,7 +283,8 @@ const hashMap = new HashMap(.75, 16);
 hashMap.hash("Carlo", "Data");
 hashMap.set("Carlo", "Data EDIT");
 hashMap.hash("olraC", "Data 2");
-hashMap.hash("Smitty", "Millionaire");
+hashMap.hash("Smitty", "Good guy");
+// hashMap.get("Smitty");
 
 
 
