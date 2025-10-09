@@ -318,6 +318,12 @@ class HashMap {
         console.log(`The hash map contains ${this.numItems} items.`);
         return this.numItems;
     }
+
+    clear() {
+        this.buckets = [];
+        this.numItems = 0;
+        this.capacityLimit = Math.floor(this.capacity * this.loadFactor);
+    }
 }
 
 const hashMap = new HashMap(.75, 16);
