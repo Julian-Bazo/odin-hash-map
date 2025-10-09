@@ -277,6 +277,24 @@ class HashMap {
             return console.error("No key found on hash map!");
         }
     }
+
+    has(key) {
+
+        let keyFound = false;
+
+        this.buckets.map((list) => {
+            if (list.contains(key) === true) {
+                keyFound = true;
+                console.log(`${key} found on hash map!`);
+            }
+        })
+
+        if (keyFound != true) {
+            console.error("No key found on hash map!");
+        }
+
+        return keyFound;
+    }
 }
 
 const hashMap = new HashMap(.75, 16);
@@ -284,7 +302,7 @@ hashMap.hash("Carlo", "Data");
 hashMap.set("Carlo", "Data EDIT");
 hashMap.hash("olraC", "Data 2");
 hashMap.hash("Smitty", "Good guy");
-// hashMap.get("Smitty");
+hashMap.has("Smitty");
 
 
 
