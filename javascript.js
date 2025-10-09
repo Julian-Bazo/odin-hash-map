@@ -244,13 +244,14 @@ class HashMap {
             if (this.numItems > this.capacityLimit) {
             
             let rehashArray = this.entries();
-            let newCapacity = this.capacity * 2;
-            this.capacityLimit = Math.floor(newCapacity * this.loadFactor);
+            this.capacity = this.capacity * 2;
+            this.capacityLimit = Math.floor(this.capacity * this.loadFactor);
             
             this.buckets = [];
             this.numItems = 0;
-            this.buckets.length = newCapacity;
+            this.buckets.length = this.capacity;
 
+            console.log(this.capacity);
             console.log(this.capacityLimit);
 
 
@@ -429,7 +430,8 @@ const hashMap = new HashMap(.75, 16);
 
  hashMap.hash("moon", "silver");
 
- hashMap.clear();
+ 
+
 
  hashMap.entries();
 
