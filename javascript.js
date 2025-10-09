@@ -324,6 +324,69 @@ class HashMap {
         this.numItems = 0;
         this.capacityLimit = Math.floor(this.capacity * this.loadFactor);
     }
+
+    keys() {
+        let reportArray = [];
+        
+        this.buckets.map((list) => {
+            if (list) {
+                let index = 0;
+                let currentNode = list.head;
+                while (index < list.nodeNum) {
+                    reportArray.push(currentNode.key);
+                    currentNode = currentNode.nextNode;
+                    index++;
+                }
+            }
+        })
+
+        console.log(reportArray);
+        return reportArray;
+
+    }
+
+    values() {
+        let reportArray = [];
+        
+        this.buckets.map((list) => {
+            if (list) {
+                let index = 0;
+                let currentNode = list.head;
+                while (index < list.nodeNum) {
+                    reportArray.push(currentNode.value);
+                    currentNode = currentNode.nextNode;
+                    index++;
+                }
+            }
+        })
+
+        console.log(reportArray);
+        return reportArray;
+
+    }
+
+    entries() {
+        let reportArray = [];
+        
+        this.buckets.map((list) => {
+            if (list) {
+                let index = 0;
+                let currentNode = list.head;
+                while (index < list.nodeNum) {
+                    let entryArray = [];
+                    entryArray.push(currentNode.key);
+                    entryArray.push(currentNode.value);
+                    reportArray.push(entryArray);
+                    currentNode = currentNode.nextNode;
+                    index++;
+                }
+            }
+        })
+
+        console.table(reportArray);
+        return reportArray;
+
+    }
 }
 
 const hashMap = new HashMap(.75, 16);
@@ -334,6 +397,7 @@ hashMap.hash("Smitty", "Good guy");
 hashMap.remove("Smitty");
 hashMap.hash("Smitty", "Edit");
 hashMap.length();
+
 
 
 
