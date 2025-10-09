@@ -2,31 +2,30 @@ console.log("Hi")
 
 class LinkedList {
 
-    static nodeNum = 0;
-
     constructor(name) {
         this.name = name;
         this.head = null;
         this.tail = null;
+        this.nodeNum = 0;
     }
 
-    append(nodeName) {
-        LinkedList.nodeNum++;
-        const newNode = new Node(nodeName);
+    append(nodeName, value) {
+        this.nodeNum++;
+        const newNode = new Node(nodeName, value);
         if (this.head === null) {
             this.head = newNode;
             this.tail = newNode;
         }
         else {
-            const tailNode = new Node(nodeName);
+            const tailNode = new Node(nodeName, value);
             this.tail.nextNode = tailNode;
             this.tail = tailNode;
         }
     }
 
     prepend(nodeName) {
-        LinkedList.nodeNum++;
-        const newNode = new Node(nodeName);
+        this.nodeNum++;
+        const newNode = new Node(nodeName, value);
         if (this.head === null) {
             this.head = newNode;
             this.tail = newNode;
@@ -38,7 +37,7 @@ class LinkedList {
     }
 
     size() {
-        console.log(`Node count: ${LinkedList.nodeNum}`);
+        console.log(`Node count: ${this.nodeNum}`);
     }
 
     getHead() {
@@ -54,7 +53,7 @@ class LinkedList {
     at(index) {
         let i = 0;
         let currentNode = this.head;
-        if (index > LinkedList.nodeNum - 1 || index < 0) {
+        if (index > this.nodeNum - 1 || index < 0) {
             console.error("Index does not exist");
         }
         console.log("Index found:");
@@ -71,16 +70,16 @@ class LinkedList {
     }
 
     pop() {
-        LinkedList.nodeNum--;
-        if (LinkedList.nodeNum > 0) {
-        let newTail = this.at(LinkedList.nodeNum - 1);
+        this.nodeNum--;
+        if (this.nodeNum > 0) {
+        let newTail = this.at(this.nodeNum - 1);
         this.tail = newTail;
         console.log("Last node popped, new tail set:")
         console.log(this.tail);
         }
         else {
             console.error("Only the head remains. Nothing left to pop. Create new list instead.")
-            LinkedList.nodeNum++;
+            this.nodeNum++;
         }
     }
 
@@ -88,15 +87,15 @@ class LinkedList {
         let i = 0;
         let currentNode = this.head;
         let valuePresent = false;
-        while (i <= LinkedList.nodeNum - 1) {
-            if (currentNode.value === value) {
+        while (i <= this.nodeNum - 1) {
+            if (currentNode.key === value) {
                 valuePresent = true;
             }
             currentNode = currentNode.nextNode;
             i++;
         }
-        console.log("Value present?");
-        console.log(valuePresent);
+        // console.log("Value present?");
+        // console.log(valuePresent);
         return valuePresent;
     }
 
@@ -108,8 +107,8 @@ class LinkedList {
         else {
             let i = 0;
             let currentNode = this.head;
-            while (i <= LinkedList.nodeNum) {
-                if (currentNode.value === value) {
+            while (i <= this.nodeNum) {
+                if (currentNode.key === value) {
                     console.log(`${value} found at index ${i}`);
                     return i;
                 }
@@ -124,7 +123,7 @@ class LinkedList {
         let currentNode = this.head;
         let totalString = "";
         let arrow = "--> ";
-        while (i <= LinkedList.nodeNum) {
+        while (i <= this.nodeNum) {
             totalString += `(${JSON.stringify(currentNode.value)}) ${arrow}`;
             currentNode = currentNode.nextNode;
             i++;
@@ -134,19 +133,19 @@ class LinkedList {
         return totalString;
     }
 
-    insertAt(index, value) {
-        LinkedList.nodeNum++;
-        if (index >= LinkedList.nodeNum || index < 0) {
-            LinkedList.nodeNum--;
+    insertAt(index, nodeName,value) {
+        this.nodeNum++;
+        if (index >= this.nodeNum || index < 0) {
+            this.nodeNum--;
             return console.error("Not a valid index for insertion");
         }
         if (index === 0 || this.head === null) {
-            LinkedList.nodeNum--;
+            this.nodeNum--;
             return this.prepend(value);
         }
 
         let i = 0;
-        const newNode = new Node(value);
+        const newNode = new Node(nodeName, value);
         let currentNode = this.head;
 
         while (i != index - 1) {
@@ -170,7 +169,7 @@ class LinkedList {
         if (index === 0) {
             this.head = this.head.nextNode;
             currentNode = null;
-            LinkedList.nodeNum--;
+            this.nodeNum--;
             return;
         }
         while (i != index - 1) {
@@ -183,7 +182,7 @@ class LinkedList {
         console.log(currentNode.nextNode.nextNode);
         currentNode.nextNode = currentNode.nextNode.nextNode;
         console.log(currentNode.nextNode);
-        LinkedList.nodeNum--;
+        nodeNum.nodeNum--;
 
 
     }
@@ -191,7 +190,8 @@ class LinkedList {
 }
 
 class Node {
-    constructor(value, nextNode) {
+    constructor(key, value,nextNode) {
+        this.key = key;
         this.value = value;
         this.nextNode = null;
     }
@@ -208,6 +208,8 @@ class HashMap {
     }
 
     hash(key) {
+        
+        this.numItems++;
         let hashCode = 0;
 
         const primeNumber = 31;
@@ -216,22 +218,18 @@ class HashMap {
         }
 
         if (this.buckets[hashCode] === undefined){
-            this.numItems++;
-            this.buckets[hashCode] = key;
-        }
-        // else if (this.buckets[hashCode] === key) {
-        //     this.bucket[hashCode] = key;
-        //     return;
-        // }
-        else {
             const newList = new LinkedList(hashCode);
-            const newNode = new Node(key);
-            const oldNode = new Node(this.buckets[hashCode]);
-            
-            newList.head = newNode;
-            newNode.nextNode = oldNode;
-            console.log(newList);
+            newList.append(key, "???");
+            this.buckets[hashCode] = newList;
         }
+        // else {
+        //     const newNode = new Node(key, "???");
+        //     const oldNode = new Node(this.buckets[hashCode]);
+            
+        //     newList.head = newNode;
+        //     newNode.nextNode = oldNode;
+        //     console.log(newList);
+        // }
 
         // if (this.numItems >= this.capacityLimit) {
             // Rehash now
@@ -241,13 +239,20 @@ class HashMap {
     }
 
     set(key, value) {
-        this.buckets.map((item) => {
-            if (item === key) {
-                let index = this.buckets.indexOf(item);
-                this.buckets[index] = value;
+
+        let keyFound = false;
+
+        this.buckets.map((list) => {
+            if (list.contains(key) === true) {
+                list.at(list.find(key)).value = value;
+                keyFound = true;
                 return;
             }
         })
+
+        if (keyFound != true) {
+            return console.error("No key on hash map!");
+        }
     }
 
     report() {
@@ -259,10 +264,10 @@ class HashMap {
 
 const hashMap = new HashMap(.75, 16);
 hashMap.hash("Carlo");
-hashMap.hash("Carlo");
+// hashMap.hash("Carlo");
 hashMap.hash("Smitty");
 // hashMap.hash("olraC");
 
-// hashMap.set("Carlo", "New guy");
+hashMap.set("Carlo", "Data 1");
 
 hashMap.report();
